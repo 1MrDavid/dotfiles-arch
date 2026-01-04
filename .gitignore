@@ -1,0 +1,11 @@
+# Archivos temporales de sistema
+.DS_Store
+*.swp
+*.tmp
+
+# Archivos de Zsh que no queremos
+.zcompdump*
+.zsh_history
+
+# Cache
+.cache/

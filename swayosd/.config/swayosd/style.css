@@ -1,0 +1,17 @@
+window {
+    background: rgba(30, 30, 46, 0.9); /* Fondo oscuro */
+    border-radius: 20px;
+    border: 2px solid #89b4fa; /* Borde azul */
+}
+
+#container {
+    margin: 10px;
+}
+
+progress {
+    background: #313244;
+}
+
+progress::-moz-progress-bar {
+    background: #89b4fa; /* Barra de progreso azul */
+}
