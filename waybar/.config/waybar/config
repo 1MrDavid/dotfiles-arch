@@ -9,8 +9,8 @@
     //Modules layout
 
     "modules-left": ["custom/launcher", "hyprland/workspaces"],
-    "modules-center": ["custom/music"], // O window title
-    "modules-right": ["group/hardware", "battery", "clock"],
+    "modules-center": ["clock", "custom/media"],
+    "modules-right": ["group/hardware", "battery", "group/system", "custom/updates"],
 
     // Sourced modules
 
@@ -97,20 +97,21 @@
     },
 
     "cpu": {
-        "interval": 15,
-        "format": "<span color='#f7768e'> </span> {}%",
-        "max-length": 10
+        "interval": 5,
+        "format": "  {usage}%",
+        "tooltip": false
     },
 
     "disk": {
-        "format": "<span color='#e0af68'> </span> {used}",
+        "format": "   {used}",
         "interval": 1,
     },
 
     "memory": {
         "interval": 30,
-        "format": "<span color='#7dcfff'> </span> {used}GiB",
-        "max-length": 10
+        "format": "   {percentage}%",
+        "max-length": 10,
+        "tooltip": false
     },
 
     "custom/media": {
@@ -132,7 +133,7 @@
         "on-click-right": "killall rofi"
     },
     "custom/power":{
-        "format": "<span color='#f7768e'>⏻</span>",
+        "format": "⏻",
         "on-click": "wlogout",
     },
     "custom/updates":{
@@ -142,6 +143,25 @@
         "interval": 15,
         "on-click": "alacritty -e paru -Syu && notify-send 'The system has been updated' "
     },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
     "group/hardware": {
         "orientation": "horizontal",
         "modules": [
@@ -150,4 +170,11 @@
             "pulseaudio"
         ]
     },
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory"
+        ]
+    }
 }
